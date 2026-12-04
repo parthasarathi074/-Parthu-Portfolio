@@ -1,7 +1,6 @@
--Parthu-Portfolio
-portfolio showcasing projects in automation, machine learning, web development, cloud architecture, and hackathons.
+# Parthu's Portfolio
 
-# Parthu's Portfolio 🚀
+The portfolio website features SentinelAgent, AquaPredict, Stock Insight Engine, and the Big Data Movie Recommendation System. Open `index.html` locally to preview it.
 
 ## About Me
 - B.Tech in Computer Science Engineering (KL University, 3rd Year)
