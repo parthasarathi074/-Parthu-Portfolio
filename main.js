@@ -20,8 +20,8 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       }
     }
-  }, { threshold: 0.12 });
-  document.querySelectorAll("[data-reveal]").forEach((card) => observer.observe(card));
+  }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
+  document.querySelectorAll(".reveal").forEach((card) => observer.observe(card));
 }
 
 const motion = {
@@ -100,3 +100,34 @@ motionPreference.addEventListener("change", () => {
   readScroll();
 });
 readScroll();
+
+const posterCards = document.querySelectorAll(".poster-card");
+const maxCardTilt = 5.5;
+
+function resetPosterCard(card) {
+  for (const property of ["--mx", "--my", "--card-tilt-x", "--card-tilt-y"]) {
+    card.style.removeProperty(property);
+  }
+}
+
+posterCards.forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch" || motionPreference.matches) return;
+
+    const bounds = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+
+    card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    card.style.setProperty("--card-tilt-x", ((0.5 - y) * 2 * maxCardTilt).toFixed(2) + "deg");
+    card.style.setProperty("--card-tilt-y", ((x - 0.5) * 2 * maxCardTilt).toFixed(2) + "deg");
+  });
+
+  card.addEventListener("pointerleave", () => resetPosterCard(card));
+  card.addEventListener("pointercancel", () => resetPosterCard(card));
+});
+
+motionPreference.addEventListener("change", () => {
+  if (motionPreference.matches) posterCards.forEach(resetPosterCard);
+});
